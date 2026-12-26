@@ -249,8 +249,8 @@ def info(_: argparse.Namespace) -> None:
             if entry.get("kind") == "updated":
                 print(f"  Updated to {label(entry)} on {str(entry.get('time'))[:10]}.")
             elif entry.get("kind") == "update-stopped":
-                print(f"  Update to {label(entry.get('target') or {})} stopped on "
-                      f"{str(entry.get('time'))[:10]}: {entry.get('why') or 'no reason'}")
+                # Without the reason: it can have private text, and people post this output.
+                print(f"  Update to {label(entry.get('target') or {})} stopped on {str(entry.get('time'))[:10]}.")
     else:
         now = {}
         print(f"t3os: unknown version. There is no record in {HISTORY}.")

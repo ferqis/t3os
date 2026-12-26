@@ -372,9 +372,9 @@ class UpdateTests(CommandTests):
         self.assertEqual(self.run_command("update", "stopped", "panel check failed")[0], 0)
         _, out = self.run_command("info")
         for part in ("Since then: 2 updates", "Updated to 0.0.2 (bbbbbbb) on ",
-                     "Updated to 0.0.10 (ccccccc) on ", "Update to 0.0.11 (ddddddd) stopped on ",
-                     "panel check failed"):
+                     "Updated to 0.0.10 (ccccccc) on ", "Update to 0.0.11 (ddddddd) stopped on "):
             self.assertIn(part, out)
+        self.assertNotIn("panel check failed", out)
         self.assertNotIn("UNFINISHED", out)
 
     def test_stopped_needs_a_reason(self):
